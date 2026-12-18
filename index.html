@@ -8,28 +8,30 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0b1530;--navy2:#142349;--gold:#e3b85b;--gold2:#f4d98f;--ink:#f3efe3;--mute:#aab3cc;--line:rgba(227,184,91,.28);--ok:#7fd1a0;--no:#e48a8a}
+:root{--navy:#050505;--navy2:#141414;--gold:#d4af37;--gold2:#ecd27a;--silver:#d9dce1;--ink:#eceef2;--mute:#a4a9b3;--line:rgba(212,175,55,.34);--ok:#7fd1a0;--no:#e48a8a}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:radial-gradient(1200px 600px at 50% -10%,#1b2f66 0,var(--navy) 60%) fixed;color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55;min-height:100vh}
+body{background:radial-gradient(1200px 600px at 50% -10%,#303034 0,var(--navy) 62%) fixed;color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55;min-height:100vh}
 a{color:var(--gold2)}
 .wrap{max-width:760px;margin:0 auto;padding:20px 18px 70px}
 nav{display:flex;gap:8px;justify-content:center;margin:6px 0 22px}
 nav button{background:transparent;color:var(--mute);border:1px solid var(--line);padding:8px 18px;border-radius:99px;font:500 14px Inter;cursor:pointer}
-nav button.on{background:var(--gold);color:#241a02;border-color:var(--gold)}
+nav button.on{background:var(--gold);color:#161100;border-color:var(--gold)}
 h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:700;margin:0}
 .card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:18px;padding:26px 24px;margin-bottom:18px}
 .hero{text-align:center;padding:38px 22px}
 .eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:var(--gold)}
 .hero h1{font-size:clamp(34px,8vw,56px);line-height:1.08;margin:12px 0 6px}
 .hero h1 em{color:var(--gold2);font-style:normal}
+.hero h1{color:var(--silver)}
+.where{color:var(--silver)}
 .burst{width:120px;height:120px;margin:0 auto 4px;display:block}
 .when{font-family:'Playfair Display',serif;font-size:22px;margin-top:16px}
 .where{color:var(--mute);margin-top:4px}
 .rule{height:1px;background:var(--line);margin:22px auto;max-width:220px}
 h2{font-size:24px;color:var(--gold2);margin-bottom:8px}
 p{margin:8px 0}
-.btn{display:inline-block;background:var(--gold);color:#241a02;font:600 15px Inter;padding:11px 20px;border-radius:12px;border:0;cursor:pointer;text-decoration:none}
+.btn{display:inline-block;background:var(--gold);color:#161100;font:600 15px Inter;padding:11px 20px;border-radius:12px;border:0;cursor:pointer;text-decoration:none}
 .btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--line)}
 .btn.sm{padding:6px 11px;font-size:13px;border-radius:9px}
 .btn:disabled{opacity:.5;cursor:default}
@@ -39,7 +41,7 @@ textarea{min-height:90px;resize:vertical}
 .row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
 .seg{display:flex;gap:8px}
 .seg label{flex:1;margin:0;text-align:center;border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;color:var(--ink);font-size:15px}
-.seg input{display:none}.seg label:has(input:checked){background:var(--gold);color:#241a02;font-weight:600}
+.seg input{display:none}.seg label:has(input:checked){background:var(--gold);color:#161100;font-weight:600}
 .msg{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:14px}
 .msg.ok{background:rgba(127,209,160,.15);color:var(--ok)}.msg.bad{background:rgba(228,138,138,.14);color:var(--no)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px}
@@ -63,13 +65,13 @@ td input,td select{padding:6px 8px;font-size:13px;border-radius:8px}
 <section id="v-invite">
   <div class="card hero">
     <svg class="burst" viewBox="0 0 120 120" aria-hidden="true">
-      <g stroke="#e3b85b" stroke-width="2.4" stroke-linecap="round">
+      <g stroke="#d4af37" stroke-width="2.4" stroke-linecap="round">
         <path d="M60 60L60 12M60 60L94 26M60 60L108 60M60 60L94 94M60 60L60 108M60 60L26 94M60 60L12 60M60 60L26 26"/>
       </g>
-      <g stroke="#f4d98f" stroke-width="2" stroke-linecap="round" opacity=".8">
+      <g stroke="#cfd3da" stroke-width="2" stroke-linecap="round" opacity=".8">
         <path d="M60 60L77 17M60 60L103 43M60 60L103 77M60 60L77 103M60 60L43 103M60 60L17 77M60 60L17 43M60 60L43 17"/>
       </g>
-      <circle cx="60" cy="60" r="5" fill="#f4d98f"/>
+      <circle cx="60" cy="60" r="5" fill="#ecd27a"/>
     </svg>
     <div class="eyebrow">You're invited</div>
     <h1>Our Annual<br><em>New Year's Eve</em> Party</h1>
