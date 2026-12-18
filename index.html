@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meral New Year's Eve Party</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1530;--navy2:#142349;--gold:#e3b85b;--gold2:#f4d98f;--ink:#f3efe3;--mute:#aab3cc;--line:rgba(227,184,91,.28);--ok:#7fd1a0;--no:#e48a8a}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(1200px 600px at 50% -10%,#1b2f66 0,var(--navy) 60%) fixed;color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55;min-height:100vh}
+a{color:var(--gold2)}
+.wrap{max-width:760px;margin:0 auto;padding:20px 18px 70px}
+nav{display:flex;gap:8px;justify-content:center;margin:6px 0 22px}
+nav button{background:transparent;color:var(--mute);border:1px solid var(--line);padding:8px 18px;border-radius:99px;font:500 14px Inter;cursor:pointer}
+nav button.on{background:var(--gold);color:#241a02;border-color:var(--gold)}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:700;margin:0}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:18px;padding:26px 24px;margin-bottom:18px}
+.hero{text-align:center;padding:38px 22px}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:var(--gold)}
+.hero h1{font-size:clamp(34px,8vw,56px);line-height:1.08;margin:12px 0 6px}
+.hero h1 em{color:var(--gold2);font-style:normal}
+.burst{width:120px;height:120px;margin:0 auto 4px;display:block}
+.when{font-family:'Playfair Display',serif;font-size:22px;margin-top:16px}
+.where{color:var(--mute);margin-top:4px}
+.rule{height:1px;background:var(--line);margin:22px auto;max-width:220px}
+h2{font-size:24px;color:var(--gold2);margin-bottom:8px}
+p{margin:8px 0}
+.btn{display:inline-block;background:var(--gold);color:#241a02;font:600 15px Inter;padding:11px 20px;border-radius:12px;border:0;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--line)}
+.btn.sm{padding:6px 11px;font-size:13px;border-radius:9px}
+.btn:disabled{opacity:.5;cursor:default}
+label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
+input[type=text],input[type=tel],input[type=number],textarea,select{width:100%;background:rgba(0,0,0,.28);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:15px Inter}
+textarea{min-height:90px;resize:vertical}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+.seg{display:flex;gap:8px}
+.seg label{flex:1;margin:0;text-align:center;border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;color:var(--ink);font-size:15px}
+.seg input{display:none}.seg label:has(input:checked){background:var(--gold);color:#241a02;font-weight:600}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:14px}
+.msg.ok{background:rgba(127,209,160,.15);color:var(--ok)}.msg.bad{background:rgba(228,138,138,.14);color:var(--no)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px}
+.stat{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stat b{display:block;font:700 28px 'Playfair Display',serif;color:var(--gold2)}
+.stat span{font-size:12px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mute);font-weight:500;font-size:12px;padding:6px 6px;border-bottom:1px solid var(--line)}
+td{padding:7px 6px;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:middle}
+td input,td select{padding:6px 8px;font-size:13px;border-radius:8px}
+.tw{overflow-x:auto}
+.pill{font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid var(--line)}
+.small{font-size:13px;color:var(--mute)}
+.hide{display:none!important}
+.tpl{white-space:pre-wrap;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<!-- ============ INVITATION ============ -->
+<section id="v-invite">
+  <div class="card hero">
+    <svg class="burst" viewBox="0 0 120 120" aria-hidden="true">
+      <g stroke="#e3b85b" stroke-width="2.4" stroke-linecap="round">
+        <path d="M60 60L60 12M60 60L94 26M60 60L108 60M60 60L94 94M60 60L60 108M60 60L26 94M60 60L12 60M60 60L26 26"/>
+      </g>
+      <g stroke="#f4d98f" stroke-width="2" stroke-linecap="round" opacity=".8">
+        <path d="M60 60L77 17M60 60L103 43M60 60L103 77M60 60L77 103M60 60L43 103M60 60L17 77M60 60L17 43M60 60L43 17"/>
+      </g>
+      <circle cx="60" cy="60" r="5" fill="#f4d98f"/>
+    </svg>
+    <div class="eyebrow">You're invited</div>
+    <h1>Our Annual<br><em>New Year's Eve</em> Party</h1>
+    <div class="when">Thursday, December 31, 2026 · 7:30 PM till late</div>
+    <div class="where">219 Camp Hill Court, Abita Springs, Louisiana</div>
+    <p style="margin-top:14px"><a class="btn ghost sm" href="https://www.google.com/maps/search/?api=1&query=219+Camp+Hill+Court+Abita+Springs+Louisiana" target="_blank" rel="noopener">Open in Maps</a></p>
+  </div>
+
+  <div class="card">
+    <h2>Come as you are</h2>
+    <p>Come whatever time you're able. If you would like to bring a dish, either tell us what you're bringing in the RSVP below, or text Rhonda at <a href="tel:9857786120">985-778-6120</a>.</p>
+  </div>
+
+  <div class="card">
+    <h2>The fireworks show</h2>
+    <p>If you want to contribute to the fireworks show, as we do every year, the more donations we get, the bigger the show can be. If you would like to contribute, just reply to Jay, or you can pay via Venmo.</p>
+    <p style="margin-top:14px"><a id="venmo" class="btn" href="#" target="_blank" rel="noopener">Contribute on Venmo</a> <span id="venmo-note" class="small hide">Venmo link coming soon. Reply to Jay for now.</span></p>
+  </div>
+
+  <div class="card">
+    <h2>Will you be there?</h2>
+    <form id="rsvp" autocomplete="off">
+      <p id="r-hi" class="hide" style="font-family:'Playfair Display',serif;font-size:20px;color:var(--gold2);margin:0 0 4px"></p>
+      <label for="r-name">Your name</label>
+      <input type="text" id="r-name" required>
+      <label>Can you make it?</label>
+      <div class="seg">
+        <label><input type="radio" name="r-go" id="r-yes" value="yes" checked>Yes, we're coming</label>
+        <label><input type="radio" name="r-go" id="r-no" value="no">Sorry, can't</label>
+      </div>
+      <div class="row">
+        <div><label for="r-count">How many people</label><input type="number" id="r-count" min="1" max="30" value="2"></div>
+        <div><label for="r-dish">What are you bringing? (optional)</label><input type="text" id="r-dish" placeholder="Dish, drinks, dessert…"></div>
+      </div>
+      <p class="small" style="margin-top:16px">Your answer goes to Jay as a text message. Tap the button, then press send.</p>
+      <div class="tpl" id="r-preview" style="margin:8px 0 12px"></div>
+      <p><a class="btn" id="r-open" href="#">Text my RSVP to Jay</a> <button class="btn ghost" id="r-copy" type="button">Copy message</button></p>
+      <p class="small">Button not opening your messages? Copy the message and text it to Jay at <a href="tel:9857786121">985-778-6121</a>.</p>
+    </form>
+  </div>
+</section>
+</div>
+
+<script>
+const VENMO_URL = "https://venmo.com/u/Jay-Meral";
+const JAY_PHONE = '+19857786121';
+const $ = id => document.getElementById(id);
+let guestId = '';
+function titleCase(slug){ return slug.replace(/-\d+$/,'').split('-').filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(' '); }
+function route(){
+  const h = location.hash;
+  if(h.startsWith('#rsvp-') && h.length>6){
+    guestId = h.slice(6).toLowerCase();
+    const full = titleCase(guestId);
+    $('r-name').value = full;
+    $('r-hi').textContent = 'Hi ' + full.split(' ')[0] + '!';
+    $('r-hi').classList.remove('hide');
+    updateRsvp();
+  }
+}
+$('venmo').href = VENMO_URL;
+function rsvpBody(){
+  const name = $('r-name').value.trim() || 'Guest';
+  if($('r-no').checked) return `RSVP - ${name}: Can't make it`;
+  const n = Math.max(1, +$('r-count').value || 1), dish = $('r-dish').value.trim();
+  return `RSVP - ${name}: YES, ${n} ${n===1?'person':'people'}.` + (dish ? ` Bringing: ${dish}` : '');
+}
+function updateRsvp(){
+  const body = rsvpBody();
+  $('r-preview').textContent = body;
+  $('r-open').href = 'sms:' + JAY_PHONE + '?&body=' + encodeURIComponent(body);
+}
+['r-name','r-count','r-dish','r-yes','r-no'].forEach(id=>$(id).addEventListener('input',updateRsvp));
+$('r-copy').onclick = async ()=>{ try{ await navigator.clipboard.writeText(rsvpBody()); $('r-copy').textContent='Copied. Paste it into a text to Jay'; }catch(e){ $('r-copy').textContent='Select the message above and copy it'; } };
+$('rsvp').addEventListener('submit', e=>e.preventDefault());
+addEventListener('hashchange', route);
+route(); updateRsvp();
+</script>
+</body>
+</html>
