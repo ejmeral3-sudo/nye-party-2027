@@ -94,7 +94,7 @@ td input,td select{padding:6px 8px;font-size:13px;border-radius:8px}
     <form id="rsvp" autocomplete="off">
       <p id="r-hi" class="hide" style="font-family:'Playfair Display',serif;font-size:20px;color:var(--gold2);margin:0 0 4px"></p>
       <label for="r-name">Your name</label>
-      <input type="text" id="r-name" required>
+      <input type="text" id="r-name" placeholder="First and last name" required>
       <label>Can you make it?</label>
       <div class="seg">
         <label><input type="radio" name="r-go" id="r-yes" value="yes" checked>Yes, we're coming</label>
@@ -132,18 +132,21 @@ function route(){
 }
 $('venmo').href = VENMO_URL;
 function rsvpBody(){
-  const name = $('r-name').value.trim() || 'Guest';
+  const name = $('r-name').value.trim();
+  if(!name) return '';
   if($('r-no').checked) return `RSVP - ${name}: Can't make it`;
   const n = Math.max(1, +$('r-count').value || 1), dish = $('r-dish').value.trim();
   return `RSVP - ${name}: YES, ${n} ${n===1?'person':'people'}.` + (dish ? ` Bringing: ${dish}` : '');
 }
 function updateRsvp(){
   const body = rsvpBody();
-  $('r-preview').textContent = body;
-  $('r-open').href = 'sms:' + JAY_PHONE + '?&body=' + encodeURIComponent(body);
+  $('r-preview').textContent = body || 'Type your name above to see your message.';
+  $('r-open').href = body ? 'sms:' + JAY_PHONE + '?&body=' + encodeURIComponent(body) : '#';
+  $('r-open').style.opacity = body ? '1' : '.45';
+  $('r-open').style.pointerEvents = body ? 'auto' : 'none';
 }
 ['r-name','r-count','r-dish','r-yes','r-no'].forEach(id=>$(id).addEventListener('input',updateRsvp));
-$('r-copy').onclick = async ()=>{ try{ await navigator.clipboard.writeText(rsvpBody()); $('r-copy').textContent='Copied. Paste it into a text to Jay'; }catch(e){ $('r-copy').textContent='Select the message above and copy it'; } };
+$('r-copy').onclick = async ()=>{ try{ if(!rsvpBody()) throw 0; await navigator.clipboard.writeText(rsvpBody()); $('r-copy').textContent='Copied. Paste it into a text to Jay'; }catch(e){ $('r-copy').textContent='Select the message above and copy it'; } };
 $('rsvp').addEventListener('submit', e=>e.preventDefault());
 addEventListener('hashchange', route);
 route(); updateRsvp();
