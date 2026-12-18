@@ -79,8 +79,8 @@ td input,td select{padding:6px 8px;font-size:13px;border-radius:8px}
   </div>
 
   <div class="card">
-    <h2>Come as you are</h2>
-    <p>Come whatever time you're able. If you would like to bring a dish, either tell us what you're bringing in the RSVP below, or text Rhonda at <a href="tel:9857786120">985-778-6120</a>.</p>
+    <p style="font-family:'Playfair Display',serif;font-size:20px;color:var(--gold2);margin-top:0">Unable to make it for 7:30? No problem. Come anytime you can make it. Fireworks show starts at midnight.</p>
+    <p>If you would like to bring a dish, tell us what you're bringing in the RSVP below, or text Rhonda at <a href="tel:9857786120">985-778-6120</a>.</p>
   </div>
 
   <div class="card">
@@ -105,7 +105,9 @@ td input,td select{padding:6px 8px;font-size:13px;border-radius:8px}
         <div><label for="r-dish">What are you bringing? (optional)</label><input type="text" id="r-dish" placeholder="Dish, drinks, dessert…"></div>
       </div>
       <p class="small" style="margin-top:16px">Your answer goes to Jay as a text message. Tap the button, then press send.</p>
-      <div class="tpl" id="r-preview" style="margin:8px 0 12px"></div>
+      <label for="r-preview">Your text to Jay. You can edit it or add anything, like a donation.</label>
+      <textarea id="r-preview" style="min-height:150px;font-size:16px" placeholder="Type your name above and your message will appear here."></textarea>
+      <div style="height:10px"></div>
       <p><a class="btn" id="r-open" href="#">Text my RSVP to Jay</a> <button class="btn ghost" id="r-copy" type="button">Copy message</button></p>
       <p class="small">Button not opening your messages? Copy the message and text it to Jay at <a href="tel:9857786121">985-778-6121</a>.</p>
     </form>
@@ -131,20 +133,29 @@ function route(){
   }
 }
 $('venmo').href = VENMO_URL;
-function rsvpBody(){
+let lastGen = '';
+function rsvpBase(){
   const name = $('r-name').value.trim();
   if(!name) return '';
   if($('r-no').checked) return `RSVP - ${name}: Can't make it`;
   const n = Math.max(1, +$('r-count').value || 1), dish = $('r-dish').value.trim();
   return `RSVP - ${name}: YES, ${n} ${n===1?'person':'people'}.` + (dish ? ` Bringing: ${dish}` : '');
 }
+function rsvpBody(){ return $('r-preview').value.trim(); }
 function updateRsvp(){
+  const ta = $('r-preview'), gen = rsvpBase() ? rsvpBase() + '\n\n' : '';
+  const v = ta.value;
+  // keep anything the guest typed after the generated line; if they edited the line itself, leave their text alone
+  if(v === '' || v.startsWith(lastGen)) { ta.value = gen + v.slice(lastGen.length); lastGen = gen; }
+  syncBtn();
+}
+function syncBtn(){
   const body = rsvpBody();
-  $('r-preview').textContent = body || 'Type your name above to see your message.';
   $('r-open').href = body ? 'sms:' + JAY_PHONE + '?&body=' + encodeURIComponent(body) : '#';
   $('r-open').style.opacity = body ? '1' : '.45';
   $('r-open').style.pointerEvents = body ? 'auto' : 'none';
 }
+$('r-preview').addEventListener('input', syncBtn);
 ['r-name','r-count','r-dish','r-yes','r-no'].forEach(id=>$(id).addEventListener('input',updateRsvp));
 $('r-copy').onclick = async ()=>{ try{ if(!rsvpBody()) throw 0; await navigator.clipboard.writeText(rsvpBody()); $('r-copy').textContent='Copied. Paste it into a text to Jay'; }catch(e){ $('r-copy').textContent='Select the message above and copy it'; } };
 $('rsvp').addEventListener('submit', e=>e.preventDefault());
